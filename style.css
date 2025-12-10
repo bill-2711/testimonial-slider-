@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* FONT-SIZE: 1rem 0.833rem 0.694rem */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 200%;
+  font-weight: 300, 500, 700;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: hsl(240, 38%, 20%);
+  background-image: url("./images/pattern-curve.svg");
+  background-repeat: no-repeat;
+  background-position-y: bottom;
+  background-size: 50%;
+  overflow-x: hidden;
+}
+
+section {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 350px;
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(
+      rgba(253, 249, 249, 0.344),
+      rgba(251, 251, 251, 0)
+    ),
+    url("./images/pattern-quotes.svg");
+  background-repeat: no-repeat;
+  background-position-x: 17%;
+  width: 70%;
+}
+
+.testimonial-container {
+  max-width: 243rem;
+  display: flex;
+  flex-direction: row; /* default: left-text, right-image */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.container-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  left: 0;
+  transform: translate(12%);
+  width: 655px;
+  z-index: 9999;
+  letter-spacing: 1.5px;
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 1.4px;
+  text-align: left;
+}
+
+.testifier-identity {
+  color: rgb(149, 149, 151);
+  font-weight: 500;
+  font-size: 0.694rem;
+}
+
+.testifier-name {
+  font-size: 0.833rem;
+  font-weight: bold;
+  color: hsl(240, 38%, 20%);
+}
+
+.container-right {
+  position: relative;
+}
+
+picture {
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  position: relative;
+}
+
+/* ***************************** */
+/* --------BUTTON EVENT--------- */
+/* ***************************** */
+.testimonial-btn {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 3.5rem;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 50px;
+  background-color: #fff;
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  z-index: 9999;
+  align-items: center;
+  box-shadow: -3px 0px 50px hsla(240, 37%, 20%, 0.346);
+  cursor: pointer;
+}
+
+.btn-left:hover,
+.btn-right:hover {
+  opacity: 0.5;
+}
+
+.testimonal-btn:focus {
+  outline: none;
+}
+
+.pattern-bg-img {
+  position: absolute;
+  top: -12%;
+  right: -17%;
+  z-index: -1;
+}
+
+/* ***************************** */
+/* -----SLIDE TRANSITION------- */
+/* ***************************** */
+.carousel {
+  height: 530px;
+  width: 500px;
+  overflow: hidden;
+}
+
+.image-container {
+  display: flex;
+  transform: translateX(0);
+  transition: transform 0.5s ease-in-out;
+}
+
+.first-testifier-img {
+  width: 500px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 10px 0 10px 0;
+}
+
+/* ***************************** */
+/* --------MEDIA QUERY--------- */
+/* ***************************** */
+@media (max-width: 1200px) {
+  .testimonial-container {
+    flex-direction: column; /* stack elements vertically */
+  }
+
+  .container-left {
+    width: 500px;
+    order: 2; /* text comes second */
+  }
+
+  .container-right {
+    order: 1; /* image comes first */
+  }
+}
+
+@media (max-width: 600px) {
+  .container-left {
+    max-width: 400px;
+    text-wrap: wrap;
+    order: 2; /* text comes second */
+  }
+
+  #imgs {
+    max-width: 250px;
+  }
+}
